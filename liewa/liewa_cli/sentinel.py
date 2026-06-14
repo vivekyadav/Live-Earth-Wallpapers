@@ -53,9 +53,7 @@ def combine_url(args, satellite, time):
     width_in_px = args["width"]
     height_in_px = args["height"]
     if args["latitude"] == None or args["longitude"] == None:
-        raise ValueError(
-            "No coordinates specified! You need to set coordinates."
-        )
+        raise ValueError("No coordinates specified! You need to set coordinates.")
     bbox = bounding_box(args["latitude"], args["longitude"], width_in_km, height_in_km)
     url = f"https://view.eumetsat.int/geoserver/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=true&LAYERS={satellite}&STYLES=&tiled=true&TIME={time}&WIDTH={width_in_px}&HEIGHT={height_in_px}&CRS=EPSG:4326&BBOX={bbox}"
     return url
@@ -84,9 +82,9 @@ def load_sentinel(args):
 
     def download_func(day):
         time = (
-                date_with_delay.strftime("%Y-%m-")
-                + str(date_with_delay.day - day).zfill(2)
-                + "T20:45:00.000Z"
+            date_with_delay.strftime("%Y-%m-")
+            + str(date_with_delay.day - day).zfill(2)
+            + "T20:45:00.000Z"
         )
         url = combine_url(args, "copernicus:daily_sentinel3ab_olci_l1_rgb_fulres", time)
         print(f"Downloading Image from {time}...\nwith URl:   {url}")
@@ -96,12 +94,18 @@ def load_sentinel(args):
     with Pool(4) as pool:
         imgs = pool.map(download_func, [i for i in range(1, 5)])
 
+    # Filter out failed downloads
+    imgs = [img for img in imgs if img is not None]
+    if not imgs:
+        raise RuntimeError(
+            "Could not download any Sentinel images. Please check if coordinates/width/height are valid and non-zero."
+        )
+
     # Use the first image as the base
     bg = imgs[0]
 
-    # Overlay the next 3 days worth of images overtop
-    for day in range(1, 4):
-        img = imgs[day]
+    # Overlay the other successful images overtop
+    for img in imgs[1:]:
         if img.mode == "RGB":
             a_channel = Image.new(
                 "L", img.size, 255
