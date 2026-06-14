@@ -1,7 +1,8 @@
+import os
 import platform
 import subprocess
+
 from PIL import Image
-import os
 
 
 def check_for_program(program):
@@ -38,6 +39,7 @@ def set_background(file_name):
         # except:
         try:
             import ctypes
+
             ctypes.windll.user32.SystemParametersInfoW(20, 0, file_name, 0)
         except:
             raise ValueError("Could not set the Wallpaper.")
@@ -61,39 +63,74 @@ def set_background(file_name):
         # )
         subprocess.call(
             [
-                'osascript',
-                '-e',
+                "osascript",
+                "-e",
                 'tell application "System Events"\n',
-                '-e',
-                '\tset desktopCount to count of desktops\n',
-                '-e',
-                '\trepeat with desktopNumber from 1 to desktopCount\n',
-                '-e',
-                '\t\ttell desktop desktopNumber\n',
-                '-e',
+                "-e",
+                "\tset desktopCount to count of desktops\n",
+                "-e",
+                "\trepeat with desktopNumber from 1 to desktopCount\n",
+                "-e",
+                "\t\ttell desktop desktopNumber\n",
+                "-e",
                 '\t\t\tset picture to "' + file_name + '"\n',
-                '-e',
-                '\t\tend tell\n',
-                '-e',
-                '\tend repeat\n',
-                '-e',
-                'end tell'
-            ]
-            , timeout=10)
-        os.system('killall Dock')
+                "-e",
+                "\t\tend tell\n",
+                "-e",
+                "\tend repeat\n",
+                "-e",
+                "end tell",
+            ],
+            timeout=10,
+        )
+        os.system("killall Dock")
     elif system == "Linux":
         try:
             if check_for_program("feh"):
                 subprocess.call(["feh", "--bg-fill", file_name], timeout=10)
             if check_for_program("nitrogen"):
                 subprocess.call(["nitrogen", file_name], timeout=10)
-            subprocess.call(["gsettings", "set", "org.gnome.desktop.background", "picture-uri", file_name], timeout=50)
-            subprocess.call(["gsettings", "set", "org.gnome.desktop.background", "picture-uri-dark", file_name],
-                            timeout=50)
-            subprocess.call(["gsettings", "set", "org.gnome.desktop.background", "picture-options", "scaled"],
-                            timeout=50)
-            subprocess.call(["gsettings", "set", "org.gnome.desktop.background", "primary-color", "#000000"],
-                            timeout=50)
+            uri = "file://" + os.path.abspath(file_name)
+            subprocess.call(
+                [
+                    "gsettings",
+                    "set",
+                    "org.gnome.desktop.background",
+                    "picture-uri",
+                    uri,
+                ],
+                timeout=50,
+            )
+            subprocess.call(
+                [
+                    "gsettings",
+                    "set",
+                    "org.gnome.desktop.background",
+                    "picture-uri-dark",
+                    uri,
+                ],
+                timeout=50,
+            )
+            subprocess.call(
+                [
+                    "gsettings",
+                    "set",
+                    "org.gnome.desktop.background",
+                    "picture-options",
+                    "scaled",
+                ],
+                timeout=50,
+            )
+            subprocess.call(
+                [
+                    "gsettings",
+                    "set",
+                    "org.gnome.desktop.background",
+                    "primary-color",
+                    "#000000",
+                ],
+                timeout=50,
+            )
         except:
             try:
                 subprocess.call(["feh", "--bg-fill", file_name], timeout=10)
