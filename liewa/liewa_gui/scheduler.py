@@ -1,8 +1,8 @@
 import os
+import pathlib
 import re
 import subprocess
-import pathlib
-import subprocess
+import sys
 import xml.etree.ElementTree as ET
 
 
@@ -22,26 +22,26 @@ class Systemd:
         if re.search("(?<=Active:\s)\w*", timer_output):
             running = True
 
-        return timer_output+'\n'+service_output,running
+        return timer_output + "\n" + service_output, running
 
     def create_scheduler(self):
         cwd = pathlib.Path(__file__).parent.resolve()
         zwi = os.path.dirname(cwd)
 
-        service = os.path.join(zwi,"liewa.service")
-        timer = os.path.join(zwi,"liewa.timer")
+        service = os.path.join(zwi, "liewa.service")
+        timer = os.path.join(zwi, "liewa.timer")
 
         cwd = pathlib.Path(__file__).parent.resolve()
         zwi = os.path.dirname(cwd)
         zwi = os.path.dirname(zwi)
-        cli_dir = os.path.join(zwi,"cli.py")
+        cli_dir = os.path.join(zwi, "cli.py")
 
         with open(service, "w") as f:
             f.write(f"""[Unit]
 Description=Liewa Service
 [Service]
 Type=simple
-ExecStart={os.popen('which python3').read().strip()} {cli_dir}
+ExecStart={sys.executable} {cli_dir}
 [Install]
 WantedBy=graphical.target""")
         with open(timer, "w") as f:
@@ -64,7 +64,7 @@ WantedBy=timers.target""")
         # os.system(f"rm {self.timer_name}")
 
     def delete_scheduler(self):
-        for unit_file in [self.timer_name,self.service_name]:
+        for unit_file in [self.timer_name, self.service_name]:
             os.system(f"systemctl --user stop {unit_file}")
             os.system(f"systemctl --user disable {unit_file}")
             os.system(f"rm ~/.config/systemd/user/{unit_file}")
@@ -79,16 +79,18 @@ class Launchd:
         cwd = pathlib.Path(__file__).parent.resolve()
         zwi = os.path.dirname(cwd)
         zwi = os.path.dirname(zwi)
-        self.plist_path = os.path.join(zwi,"com.liewa.daemon.plist")
-        if not os.path.exists(os.path.join(zwi,'stderr.log')) : open(os.path.join(zwi,'stderr.log'), 'a').close()
-        if not os.path.exists(os.path.join(zwi,'stdout.log')) : open(os.path.join(zwi,'stdout.log'), 'a').close()
-        error_log_path = os.path.join(zwi,"stderr.log")
-        out_log_path = os.path.join(zwi,"stdout.log")
+        self.plist_path = os.path.join(zwi, "com.liewa.daemon.plist")
+        if not os.path.exists(os.path.join(zwi, "stderr.log")):
+            open(os.path.join(zwi, "stderr.log"), "a").close()
+        if not os.path.exists(os.path.join(zwi, "stdout.log")):
+            open(os.path.join(zwi, "stdout.log"), "a").close()
+        error_log_path = os.path.join(zwi, "stderr.log")
+        out_log_path = os.path.join(zwi, "stdout.log")
         working_dir_path = zwi
         python_interpreter_path = os.popen("which python3").read().strip()
-        cli_path = os.path.join(zwi,"cli.py")
+        cli_path = os.path.join(zwi, "cli.py")
 
-        with open(self.plist_path,"w") as f:
+        with open(self.plist_path, "w") as f:
             f.write(f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -128,71 +130,73 @@ class Launchd:
 </plist>""")
         self.update()
 
-    def get_node(self,tree,name):
-        for _,node in tree:
+    def get_node(self, tree, name):
+        for _, node in tree:
             if node.text == name:
                 break
         print(next(tree)[1].text)
         return next(tree)[1]
-    
+
     def update(self):
         cwd = pathlib.Path(__file__).parent.resolve()
         zwi = os.path.dirname(cwd)
         zwi = os.path.dirname(zwi)
-        out = os.path.join(zwi,"stdout.log")
-        with open(out,"r+") as f:
+        out = os.path.join(zwi, "stdout.log")
+        with open(out, "r+") as f:
             out_lines = f.readlines()
         print(" ".join(out_lines))
-        with open(out,"w") as f:
+        with open(out, "w") as f:
             f.seek(0)
             f.truncate()
-        out = os.path.join(zwi,"stderr.log")
-        with open(out,"r+") as f:
+        out = os.path.join(zwi, "stderr.log")
+        with open(out, "r+") as f:
             err_lines = f.readlines()
         print(" ".join(err_lines))
-        with open(out,"w") as f:
+        with open(out, "w") as f:
             f.seek(0)
             f.truncate()
-        
+
         if len(" ".join(err_lines)) >= 5:
-            return "Error occurred!\n\n"+" ".join(err_lines) + "\n\nError occurred!", True
-        
+            return (
+                "Error occurred!\n\n" + " ".join(err_lines) + "\n\nError occurred!",
+                True,
+            )
+
         if len(" ".join(out_lines)) >= 5:
-            return "Success!\n\n"+" ".join(out_lines) + "\n\nSuccess!", True
-        
+            return "Success!\n\n" + " ".join(out_lines) + "\n\nSuccess!", True
+
         return " ".join(err_lines) + " ".join(out_lines), True
 
     def create_scheduler(self):
-        subprocess.run(f"launchctl load {self.plist_path}",shell=True)
+        subprocess.run(f"launchctl load {self.plist_path}", shell=True)
 
     def delete_scheduler(self):
-        subprocess.run(f"launchctl unload {self.plist_path}",shell=True)
+        subprocess.run(f"launchctl unload {self.plist_path}", shell=True)
 
     def reload_scheduler(self):
-        subprocess.run(f"launchctl start {self.plist_path}",shell=True)
-
+        subprocess.run(f"launchctl start {self.plist_path}", shell=True)
 
 
 class Schtasks:
     def __init__(self):
-        #cwd = pathlib.Path(__file__).parent.resolve()
-        #zwi = os.path.dirname(cwd)
-        #zwi = os.path.dirname(zwi)
-        #filename = os.path.join(zwi,'liewaSchtask.xml')
-        #ET.register_namespace("", "http://schemas.microsoft.com/windows/2004/02/mit/task")
-        #tree = ET.parse(filename)
-        #root = tree.getroot()
-        #node = root[4][0][0]            #get the Command Node
-        #node.text = os.path.join(zwi,"cli.vbs")
-        #author = root[0][1]
-        #author.text = str(os.environ['COMPUTERNAME'])+"\\"+ str(os.getlogin())
-        #tree.write(os.path.join(zwi,'liewaSchtask.xml'))
+        # cwd = pathlib.Path(__file__).parent.resolve()
+        # zwi = os.path.dirname(cwd)
+        # zwi = os.path.dirname(zwi)
+        # filename = os.path.join(zwi,'liewaSchtask.xml')
+        # ET.register_namespace("", "http://schemas.microsoft.com/windows/2004/02/mit/task")
+        # tree = ET.parse(filename)
+        # root = tree.getroot()
+        # node = root[4][0][0]            #get the Command Node
+        # node.text = os.path.join(zwi,"cli.vbs")
+        # author = root[0][1]
+        # author.text = str(os.environ['COMPUTERNAME'])+"\\"+ str(os.getlogin())
+        # tree.write(os.path.join(zwi,'liewaSchtask.xml'))
         self.update()
-    
+
     def update(self):
         cmd = 'schtasks /Query /tn "liewa"'
         proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, shell=True)
-        output,err = proc.communicate()
+        output, err = proc.communicate()
         running = False
         if re.search("Bereit", output.decode("ISO-8859-1")):
             running = True
@@ -203,9 +207,9 @@ class Schtasks:
         cwd = pathlib.Path(__file__).parent.resolve()
         zwi = os.path.dirname(cwd)
         zwi = os.path.dirname(zwi)
-        cli_dir = os.path.join(zwi,"cli.vbs")
+        cli_dir = os.path.join(zwi, "cli.vbs")
         os.system(f'schtasks /Create /sc minute /mo 30 /tn "liewa" /tr "{cli_dir}" /f')
-        #os.system(f'schtasks /create /tn liewa /xml liewaSchtask.xml')
+        # os.system(f'schtasks /create /tn liewa /xml liewaSchtask.xml')
 
     def delete_scheduler(self):
         os.system('schtasks /Delete /tn "liewa" /f')
