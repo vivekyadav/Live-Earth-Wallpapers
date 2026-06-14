@@ -45,7 +45,9 @@ class Ui_Dialog(object):
         self.x_layout = QtWidgets.QHBoxLayout()
         self.x_layout.setObjectName("x_layout")
         self.x_label = QtWidgets.QLabel(Dialog)
-        self.x_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.x_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.x_label.setObjectName("x_label")
         self.x_layout.addWidget(self.x_label)
         self.x_input = QtWidgets.QSpinBox(Dialog)
@@ -57,7 +59,9 @@ class Ui_Dialog(object):
         self.y_layout = QtWidgets.QHBoxLayout()
         self.y_layout.setObjectName("y_layout")
         self.y_label = QtWidgets.QLabel(Dialog)
-        self.y_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.y_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.y_label.setObjectName("y_label")
         self.y_layout.addWidget(self.y_label)
         self.y_input = QtWidgets.QSpinBox(Dialog)
@@ -69,7 +73,9 @@ class Ui_Dialog(object):
         self.width_layout = QtWidgets.QHBoxLayout()
         self.width_layout.setObjectName("width_layout")
         self.width_label = QtWidgets.QLabel(Dialog)
-        self.width_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.width_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.width_label.setObjectName("width_label")
         self.width_layout.addWidget(self.width_label)
         self.width_input = QtWidgets.QSpinBox(Dialog)
@@ -80,7 +86,9 @@ class Ui_Dialog(object):
         self.height_layout = QtWidgets.QHBoxLayout()
         self.height_layout.setObjectName("height_layout")
         self.height_label = QtWidgets.QLabel(Dialog)
-        self.height_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.height_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.height_label.setObjectName("height_label")
         self.height_layout.addWidget(self.height_label)
         self.height_input = QtWidgets.QSpinBox(Dialog)
@@ -91,7 +99,9 @@ class Ui_Dialog(object):
         self.sizelayout = QtWidgets.QHBoxLayout()
         self.sizelayout.setObjectName("sizelayout")
         self.size_label = QtWidgets.QLabel(Dialog)
-        self.size_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.size_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.size_label.setObjectName("size_label")
         self.sizelayout.addWidget(self.size_label)
         self.size_input = QtWidgets.QSpinBox(Dialog)
@@ -102,7 +112,9 @@ class Ui_Dialog(object):
         self.scale_layout = QtWidgets.QHBoxLayout()
         self.scale_layout.setObjectName("scale_layout")
         self.scale_label = QtWidgets.QLabel(Dialog)
-        self.scale_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.scale_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.scale_label.setObjectName("scale_label")
         self.scale_layout.addWidget(self.scale_label)
         self.scale_input = QtWidgets.QSpinBox(Dialog)
@@ -113,7 +125,9 @@ class Ui_Dialog(object):
         self.laytitude_layout = QtWidgets.QHBoxLayout()
         self.laytitude_layout.setObjectName("laytitude_layout")
         self.latitude_label = QtWidgets.QLabel(Dialog)
-        self.latitude_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.latitude_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.latitude_label.setObjectName("latitude_label")
         self.laytitude_layout.addWidget(self.latitude_label)
         self.latitude_input = QtWidgets.QDoubleSpinBox(Dialog)
@@ -126,7 +140,9 @@ class Ui_Dialog(object):
         self.longitude_layout = QtWidgets.QHBoxLayout()
         self.longitude_layout.setObjectName("longitude_layout")
         self.longitude_label = QtWidgets.QLabel(Dialog)
-        self.longitude_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.longitude_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.longitude_label.setObjectName("longitude_label")
         self.longitude_layout.addWidget(self.longitude_label)
         self.longitude_input = QtWidgets.QDoubleSpinBox(Dialog)
@@ -139,7 +155,9 @@ class Ui_Dialog(object):
         self.color_layout = QtWidgets.QHBoxLayout()
         self.color_layout.setObjectName("color_layout")
         self.color_label = QtWidgets.QLabel(Dialog)
-        self.color_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.color_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.color_label.setObjectName("color_label")
         self.color_layout.addWidget(self.color_label)
         self.color_input = QtWidgets.QComboBox(Dialog)
@@ -151,7 +169,9 @@ class Ui_Dialog(object):
         self.bandwidth_layout = QtWidgets.QHBoxLayout()
         self.bandwidth_layout.setObjectName("bandwidth_layout")
         self.bandwidth_label = QtWidgets.QLabel(Dialog)
-        self.bandwidth_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.bandwidth_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.bandwidth_label.setObjectName("bandwidth_label")
         self.bandwidth_layout.addWidget(self.bandwidth_label)
         self.bandwidth_input = QtWidgets.QComboBox(Dialog)
@@ -166,7 +186,9 @@ class Ui_Dialog(object):
         self.fit_layout = QtWidgets.QHBoxLayout()
         self.fit_layout.setObjectName("fit_layout")
         self.fit_label = QtWidgets.QLabel(Dialog)
-        self.fit_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.fit_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.fit_label.setObjectName("fit_label")
         self.fit_layout.addWidget(self.fit_label)
         self.fit_input = QtWidgets.QComboBox(Dialog)
@@ -177,7 +199,9 @@ class Ui_Dialog(object):
         self.fit_layout.addWidget(self.fit_input)
         self.verticalLayout.addLayout(self.fit_layout)
         self.dialog_buttons = QtWidgets.QDialogButtonBox(Dialog)
-        self.dialog_buttons.setStandardButtons(QtWidgets.QDialogButtonBox.Apply|QtWidgets.QDialogButtonBox.Cancel)
+        self.dialog_buttons.setStandardButtons(
+            QtWidgets.QDialogButtonBox.Apply | QtWidgets.QDialogButtonBox.Cancel
+        )
         self.dialog_buttons.setObjectName("dialog_buttons")
         self.verticalLayout.addWidget(self.dialog_buttons)
 
@@ -217,11 +241,12 @@ class Ui_Dialog(object):
         self.fit_label.setText(_translate("Dialog", "fit:"))
         self.fit_input.setItemText(0, _translate("Dialog", "fill"))
         self.fit_input.setItemText(1, _translate("Dialog", "contain"))
-        self.fit_input.setItemText(2, _translate("Dialog", "coer"))
+        self.fit_input.setItemText(2, _translate("Dialog", "cover"))
 
 
 if __name__ == "__main__":
     import sys
+
     app = QtWidgets.QApplication(sys.argv)
     Dialog = QtWidgets.QDialog()
     ui = Ui_Dialog()

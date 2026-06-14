@@ -1,9 +1,10 @@
 import yaml
 from PIL import Image, ImageColor, ImageOps
+
 from liewa.liewa_cli.apod import load_apod
-from liewa.liewa_cli.sentinel import load_sentinel
-from liewa.liewa_cli.nasa_sdo import load_sdo
 from liewa.liewa_cli.full_disks import load_geostationary
+from liewa.liewa_cli.nasa_sdo import load_sdo
+from liewa.liewa_cli.sentinel import load_sentinel
 
 
 def load_yaml(filename):
@@ -50,12 +51,15 @@ def parse_image(config_file_dir):
         elif satellite == "apod":
             raw_img = load_apod()
 
-            im_size = (value["width"], value["height"])
-            if value['fit'] == "fill":
+            im_size = (
+                value.get("width", value.get("size", 1000)),
+                value.get("height", value.get("size", 1000)),
+            )
+            if value.get("fit", "fill") == "fill":
                 resized_img = raw_img.resize(im_size)
-            elif value['fit'] == "contain":
+            elif value.get("fit") == "contain":
                 resized_img = ImageOps.contain(raw_img, im_size)
-            elif value['fit'] == "cover":
+            elif value.get("fit") in ["cover", "coer"]:
                 resized_img = ImageOps.fit(raw_img, im_size)
 
         # load static image of planet into the bg
@@ -65,19 +69,27 @@ def parse_image(config_file_dir):
 
         # meteosat, goes or himawari
         else:
-            load_region = calc_load_region((value["size"], value["size"]), bg_size, (value["x"], value["y"]))
+            load_region = calc_load_region(
+                (value["size"], value["size"]), bg_size, (value["x"], value["y"])
+            )
 
             args = value
             raw_img = load_geostationary(satellite, region=load_region, **args)
 
             scale_ratio = value["size"] / max(raw_img.size)
             new_width, new_height = (int(dim * scale_ratio) for dim in raw_img.size)
-            resized_img = raw_img.resize((new_width, new_height))   # keep aspect ratio of the raw image
+            resized_img = raw_img.resize(
+                (new_width, new_height)
+            )  # keep aspect ratio of the raw image
 
-        pos = (int(value["x"] - (resized_img.width / 2)), int(value["y"] - (resized_img.height / 2)))
+        pos = (
+            int(value["x"] - (resized_img.width / 2)),
+            int(value["y"] - (resized_img.height / 2)),
+        )
         bg.paste(resized_img, pos)
 
     return bg
+
 
 # im = parse_image("./recources")
 # im.show()
